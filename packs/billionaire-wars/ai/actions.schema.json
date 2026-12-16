@@ -1,0 +1,114 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "style"
+      ],
+      "properties": {
+        "action": {
+          "const": "approach_and_pressure"
+        },
+        "style": {
+          "enum": [
+            "dash",
+            "walk",
+            "jump_in"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "distance"
+      ],
+      "properties": {
+        "action": {
+          "const": "retreat_and_space"
+        },
+        "distance": {
+          "enum": [
+            "step_back",
+            "full_backdash"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "height"
+      ],
+      "properties": {
+        "action": {
+          "const": "execute_combo"
+        },
+        "height": {
+          "enum": [
+            "high",
+            "low",
+            "overhead"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "guard"
+      ],
+      "properties": {
+        "action": {
+          "const": "defend"
+        },
+        "guard": {
+          "enum": [
+            "stand_block",
+            "crouch_block",
+            "combo_breaker"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "variant"
+      ],
+      "properties": {
+        "action": {
+          "const": "use_special"
+        },
+        "variant": {
+          "enum": [
+            "normal",
+            "ex_meter"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action"
+      ],
+      "properties": {
+        "action": {
+          "const": "trigger_fatality"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.board{min-width:0;display:grid;gap:8px}
+.board h2{font:700 27px Arial;letter-spacing:-1px;margin:6px 0 12px}
+.board p{font-size:14px;margin:6px 0 10px}
+.board>div{display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff20;padding:5px 0}
+.board>div>div{overflow-wrap:anywhere}
+.board strong{font:700 14px monospace;letter-spacing:0;color:#ff9068;min-width:32px;margin:0}
+.board span{margin-left:auto;color:#98efbe;font-weight:bold}
+.board button{font-size:13px;padding:9px}
+.board button:disabled{color:#ff9566;cursor:default}
+.board>div:first-of-type{flex-wrap:wrap;gap:5px}

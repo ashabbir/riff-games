@@ -1,0 +1,31 @@
+name: riff
+services:
+  riff:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    volumes:
+      - accounts:/data
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4173/web/games').then(async r=>process.exit(r.ok && (await r.json()).length ? 0 : 1))"]
+      interval: 20s
+      timeout: 5s
+      start_period: 10s
+  https:
+    image: caddy:2-alpine
+    command: ["caddy","reverse-proxy","--from","${RIFF_DOMAIN:?set RIFF_DOMAIN}","--to","riff:4173"]
+    restart: unless-stopped
+    depends_on:
+      riff:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certificates:/data
+      - config:/config
+volumes:
+  accounts:
+  certificates:
+  config:

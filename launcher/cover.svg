@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550">
+<defs>
+<radialGradient id="sky"><stop stop-color="#5e5f92"/><stop offset="1" stop-color="#111b32"/></radialGradient>
+<radialGradient id="mars" cx=".72" cy=".85" r=".85"><stop stop-color="#161629"/><stop offset=".62" stop-color="#43243c"/><stop offset=".88" stop-color="#c95d51"/><stop offset=".99" stop-color="#ffd29a"/><stop offset="1" stop-color="#fff6db"/></radialGradient>
+<linearGradient id="shade"><stop stop-color="#101727"/><stop offset=".39" stop-color="#101727" stop-opacity=".88"/><stop offset=".8" stop-color="#101727" stop-opacity="0"/></linearGradient>
+<pattern id="stars" width="183" height="123" patternUnits="userSpaceOnUse"><path stroke="#fff" d="M60 11h2M15 31h1M115 92h1M170 62h2M90 51h1M33 104h1M150 8h1"/></pattern>
+<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="5"/></filter>
+<clipPath id="disc"><circle cx="963" cy="579" r="452"/></clipPath>
+<g id="ship">
+<path fill="#121e37" d="M0 0L-165 41L-141 13L-184 0L-141 -13L-165 -41Z"/>
+<path fill="#c9dae7" d="M0 0L-165 -41L-113 -11L-184 0Z"/>
+<path fill="#647b9a" d="M0 0L-165 41L-104 9L-184 0Z"/>
+<path fill="#243552" d="M-39 0L-132 8L-104 0L-132 -8Z"/>
+<path stroke="#91fff4" stroke-width="4" d="M-147 0H-245M-151 32H-224M-151 -32H-224"/>
+</g></defs>
+<rect width="1000" height="550" fill="url(#sky)"/><rect width="1000" height="550" fill="url(#stars)"/>
+<circle cx="963" cy="579" r="452" fill="url(#mars)"/>
+<g clip-path="url(#disc)"><rect width="1000" height="550" opacity=".38" filter="url(#rough)" style="mix-blend-mode:overlay"/></g>
+<g fill="none" stroke="#ffceaa" opacity=".5" transform="rotate(-29 810 280)"><ellipse cx="810" cy="280" rx="540" ry="82"/><ellipse cx="810" cy="280" rx="540" ry="90"/></g>
+<use href="#ship" transform="translate(897 172) rotate(-30) scale(1.25)"/><use href="#ship" transform="translate(701 169) rotate(-30) scale(.51)"/><use href="#ship" transform="translate(868 335) rotate(-30) scale(.66)"/>
+<rect width="1000" height="550" fill="url(#shade)"/></svg>

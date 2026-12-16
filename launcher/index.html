@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'nonce-riffFrame'; worker-src 'self'; frame-src 'self' about:; connect-src http://127.0.0.1:* ws://127.0.0.1:* https: wss:; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://127.0.0.1:* https:">
+<title>Riff Launcher</title><link rel="stylesheet" href="style.css">
+<script defer src="runtime.js"></script><script defer src="brand.js"></script><script defer src="fighting.js"></script><link rel="stylesheet" href="arcade.css"><script defer src="sound.js"></script><script defer src="arcade.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><button id="brand" aria-label="Riff home"><img src="riff.svg" alt=""><strong>riff<span>.</span></strong></button><nav><button id="library" class="active">Games</button><button id="installed">Installed</button><button id="online">Live rooms</button><button id="records">Replays</button><button id="aiNav">AI settings</button></nav><button id="sound">Sound on</button><div id="status">Connecting</div></header>
+<main id="aiPage" hidden>
+<section><button class="back">← Games</button><h1>AI settings</h1>
+<p>Save a model once and use it in every Riff arena. The launcher remembers your seat choices across games.</p>
+<div id="profiles"></div>
+<h2>MarsX campaign accounts</h2>
+<p>The original campaign uses separate CLI sign-ins. Enable an account here to skip repeat confirmations when you choose it in the campaign. Each match uses up to 15 requests.</p>
+<div id="cliAccounts"></div></section>
+<aside><small>ARENA PROFILE</small>
+<label>Provider<select id="provider"></select></label>
+<label>Model<input id="model" maxlength="120" autocomplete="off"></label>
+<label id="secretLabel">API key<input id="secret" type="password" autocomplete="off" placeholder="Blank keeps your saved key"></label>
+<label>Strategy (optional)<textarea id="strategy" maxlength="1200" placeholder="Describe your play style"></textarea></label>
+<button class="primary" id="saveProfile">Save profile</button>
+<p id="profileStatus" role="status"></p>
+<p>Cloud matches use your API quota. Keys are encrypted on this Mac. Local models must already be running.</p>
+<label>AI decision interval <output id="seconds">5s</output><input id="interval" type="range" min="3" max="30" value="5"></label>
+<p>External WS connects a match-specific agent through the live inspector.</p>
+</aside></main>
+<main id="home">
+<section id="welcome"><canvas id="wave"></canvas><div><h1>Riff <span>Launcher</span></h1><p>Your games, live rooms and replays.</p></div></section>
+<div class="row"><h2 id="libraryTitle">Browse games</h2><input id="search" type="search" placeholder="Search games"><select id="filter"><option>All games</option><option>Arcade</option><option>Fighting</option><option>RTS</option><option>3D</option><option>Shaders</option><option>2D</option><option>AI-ready</option><option>Turn-based</option></select></div>
+<div id="arcade"></div>
+<article id="cover" hidden><div class="poster"><img id="art" alt="Game cover"></div><div class="copy"><small id="edition">RIFF ORIGINAL</small><h2 id="gameName">MarsX</h2>
+<p>Build a colony on Mars and survive the swarm.</p>
+<div id="tags">6 MISSIONS &nbsp; · &nbsp; CO-OP &nbsp; · &nbsp; 13 DUEL MAPS</div>
+<div class="row"><button class="primary" id="download">Download</button><button id="legacy" hidden>▶ &nbsp; Play MarsX</button><button id="arena" hidden>Set up arena</button></div></div></article>
+<article id="wars" hidden><div class="fightPoster"><strong>₿</strong><i>VS</i><strong>$</strong></div><div class="copy"><small>RIFF ORIGINAL &nbsp; / &nbsp; V1.1.0</small><h2>Billionaire Wars</h2><p>Four moguls. One hostile takeover.</p><div class="fightTags">ARCADE LADDER &nbsp; · &nbsp; 4 ARENAS &nbsp; · &nbsp; 1V1</div><button id="fightOpen" class="primary">Download</button></div></article>
+<div id="packs"></div>
+<p id="empty" hidden></p>
+</main>
+<div id="playing" hidden><button id="closeGame">← Back to launcher</button><b>MarsX</b></div>
+<main id="details" hidden>
+<section><button class="back">← Main menu</button><h1 id="matchTitle">MarsX</h1><div id="marsGuide"><h2>1v1 arena</h2><p>Destroy the rival headquarters or lead on health at 15 minutes. Play against a friend, a bot or your own AI.</p><p>Select units and right-click to move or mine. Scroll to zoom. Press Space to center your headquarters.</p></div>
+<div id="fightGuide" hidden><h2>First to two rounds</h2><p>Take the arcade ladder through three contenders including your mirror, then face Jen in The Fab. Versus uses normalized stats. In online rooms the host sets both fighters.</p>
+<p>Press a key to start a move. Dash and jump automatically attack up close. Spend 50 super on EX or a breaker. When your rival is dazed, close in and finish within four seconds.</p>
+<table><thead><tr><th>Move</th><th>P1</th><th>P2</th></tr></thead><tbody>
+<tr><td>Retreat / dash / jump</td><td>A D W</td><td>← → ↑</td></tr>
+<tr><td>High / low / overhead</td><td>J K L</td><td>1 2 3</td></tr>
+<tr><td>Stand / crouch guard</td><td>S X</td><td>↓ 0</td></tr>
+<tr><td>Special / EX / breaker</td><td>U I O</td><td>4 5 6</td></tr>
+<tr><td>Fatality</td><td>F</td><td>Enter</td></tr></tbody></table>
+<p>Gamepad · D-pad left, right, up to move. A/B/X attack. Y special, triggers guard, bumpers EX and breaker, Start finishes.</p></div></section>
+<aside><small>MATCH SETUP</small><label>Room<select id="mode"><option value="local">Local duel</option><option value="private">Invite only</option><option value="public">Public room</option></select></label>
+<label id="mapLabel">Duel map<select id="map"><option value="">Random</option></select></label><div id="fightOptions" hidden>
+<label>Format<select id="format"><option>Versus</option><option>Arcade ladder</option></select></label>
+<label>Seat 1 fighter<select id="fighter0"></select></label><label id="secondPick">Seat 2 fighter<select id="fighter1"></select></label>
+<label>AI clock<select id="fightClock"><option>Real time</option><option>30-frame turns · AI vs AI</option></select></label>
+<label>Scripted difficulty<select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Boss</option></select></label></div>
+<div id="slots"></div>
+<button id="manageAI">Manage AI profiles</button>
+<button class="primary" id="start" disabled>Start match &nbsp; ▶</button>
+<p id="billing">Cloud agents use your API quota. Keys are encrypted on this Mac.</p></aside>
+</main>
+<section id="list" hidden><button class="back">← Main menu</button><h2 id="heading"></h2><div id="join"><input id="code" placeholder="Invite code"><button id="enter">Join as player</button><button id="watch">Spectate</button></div><div id="rows"></div></section>
+<main id="match" hidden>
+<section id="game">
+<div class="row"><button id="leave">← Main menu</button><b id="clock">Loading</b><div id="economy"></div><button id="invite">Copy invite</button></div>
+<div id="viewport"></div>
+<div class="row"><span id="hint">Select units · Right-click to move or mine · Space centers HQ</span><input id="scrub" type="range" min="0" hidden></div>
+</section>
+<aside><small>LIVE INSPECTOR</small><div class="row"><select id="perspective"></select><button id="pause">Override</button></div>
+<h3>Observation</h3><pre id="observation"></pre><h3>Strategic summary</h3><pre id="summary"></pre><h3>Actions</h3><pre id="actions"></pre><p id="telemetry"></p>
+</aside></main>
+<footer id="notice" role="status"></footer>
+</body></html>

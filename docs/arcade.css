@@ -1,0 +1,19 @@
+.pocket{background:#0b101b;color:#faf7ed;font:16px system-ui;margin:0}
+.pocket header{display:flex;justify-content:space-between;align-items:center;padding:22px 6%;border-bottom:1px solid #283041;font:bold 36px system-ui;letter-spacing:-2px}
+.pocket span,.pocket small{color:#ff865b}
+.pocket main{max-width:1120px;margin:9vh auto;padding:0 6%}
+.pocket h1{font-size:clamp(42px,7vw,94px);letter-spacing:-.07em;margin:12px 0 36px}
+.pocket button,dialog.arc button{color:inherit;background:#192334;border:1px solid #384759;border-radius:10px;padding:10px 14px;cursor:pointer;font:bold 14px system-ui}
+#arcade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:20px 0}
+#arcade button{display:flex;flex-direction:column;align-items:start;gap:8px;text-align:left;border:0;color:#101626;background:var(--tint);padding:20px;border-radius:18px;transition:transform .16s}
+#arcade button:hover{transform:translateY(-4px)}
+#arcade canvas{width:100%;height:auto}
+#arcade strong{font:bold 28px system-ui;letter-spacing:-1px}
+#arcade small{color:inherit;font:bold 12px monospace;letter-spacing:1px}
+dialog.arc{width:min(92vw,66vh,560px);border:1px solid #3b485f;background:#10192a;color:white;border-radius:18px;padding:14px;font:14px system-ui}
+dialog.arc::backdrop{background:#040814ec}
+.arc div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.arc canvas{display:block;width:100%;touch-action:none;cursor:pointer;border-radius:10px;margin:12px auto}
+.arc p{color:#d2deef;text-align:center;margin:8px 0;line-height:1.4}
+.arc button:hover{border-color:white}
+#arcade[hidden],#arcade button[hidden]{display:none}

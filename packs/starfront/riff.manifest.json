@@ -1,0 +1,5 @@
+{
+  "id":"core.starfront-rts","version":"1.0.0","name":"Starfront","author":"Riff",
+  "clock":"realtime_async","tickRate":20,"players":2,"renderer":"three_webgl",
+  "tags":["RTS","3D","Shaders"]
+}

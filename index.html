@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>riff</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http://127.0.0.1:*; img-src 'self' data:; style-src 'self' 'unsafe-inline'"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scoreboard.css"><canvas id="scene"></canvas>
+<main id="home">
+<header><button id="mainMenu">← Main menu</button><nav><button id="games" class="active">Games</button><button id="packs">Expansions</button><button id="rank">Scoreboard</button></nav><aside><small>● &nbsp; <i id="status">Connecting</i></small><button id="account">Sign in ↗</button></aside></header>
+<section><label> <b></b> FEATURED TITLE &nbsp; / &nbsp; 01 </label>
+<h1 id="title"></h1>
+<div id="tags"></div>
+<p id="intro"></p>
+<div class="actions"><button class="primary" id="play">▶ &nbsp; Play now</button><button id="multi">Multiplayer</button><button id="versus">Vs Codex / Gemini</button><button id="server">Server settings</button></div>
+</section>
+<footer><div><label>MISSION &nbsp; 01</label><h3 id="mission"></h3></div><button id="levels">Change mission &nbsp; ↗</button><button id="audio">♫ Audio</button><button id="help">⌨ &nbsp; Controls</button></footer>
+</main>
+<dialog id="panel"><button id="close">×</button><div id="content"></div><output></output></dialog>
+<script src="config.js"></script><script src="arenas.js"></script><script src="game.js"></script><script src="art.js"></script><script src="world.js"></script><script src="audio.js"></script><script src="scoreboard.js"></script><script src="receive.js"></script><script src="online.js"></script><script src="client.js"></script></html>

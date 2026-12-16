@@ -1,0 +1,5 @@
+{
+  "id":"core.marsx","version":"1.1.0","name":"MarsX","author":"Riff",
+  "clock":"realtime_async","tickRate":20,"players":2,"renderer":"three_webgl",
+  "tags":["RTS","3D","Shaders","Colony survival"]
+}

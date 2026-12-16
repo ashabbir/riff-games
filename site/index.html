@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riff Launcher · Games for Mac</title>
+<link rel="stylesheet" href="/scoreboard.css">
+<style>
+dialog{color:white;background:#161524;border:1px solid #ffffff44;border-radius:16px;width:min(92%,520px);padding:26px}
+dialog::backdrop{background:#080714c9}
+dialog>button{float:right;padding:8px 14px}
+*{box-sizing:border-box}body{margin:0;background:#110f19;color:#fff9f2;font:16px system-ui,sans-serif}
+canvas,body:before{position:fixed;inset:0;z-index:-2}
+body:before{content:"";z-index:-1;background:linear-gradient(90deg,#0b0c17ed,transparent 86%),linear-gradient(#100c1680,transparent 45%,#100c1655)}
+header,main,footer{width:min(1160px,88%);margin:auto}
+header,footer,.row{display:flex;align-items:center;gap:18px;justify-content:space-between}
+header{height:100px;border-bottom:1px solid #fff3}
+.logo{font:italic 900 54px Arial;letter-spacing:-5px}
+span,small,output{color:#ff774f}
+small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:2px}
+main{min-height:calc(100vh - 185px);display:flex;align-items:center;gap:clamp(24px,8vw,120px);padding:40px 0;flex-wrap:wrap}
+h1{font:bold 54px/1.03 Arial;letter-spacing:-2.6px;margin:16px 0}
+p{color:#eee1de;line-height:1.55;margin:8px 0 24px;max-width:435px}
+form,article{display:grid;gap:16px;width:min(410px,88vw)}
+label{font-size:14px;font-weight:600}
+input,button,a{font:600 15px system-ui;border:1px solid #ffffff45;border-radius:10px;background:#151320cc;color:inherit;padding:14px 18px}
+input{width:100%;margin-top:7px;font-weight:400}
+input:focus{outline:2px solid coral}
+button,a{cursor:pointer;text-decoration:none;text-align:center}
+.primary{background:#ff633a;color:#160d15;border:none}
+button:hover,a:hover{filter:brightness(1.2)}
+output{font-weight:bold;max-width:390px}
+footer{min-height:80px;border-top:1px solid #fff3;font-size:14px;color:#ecdcda}
+footer a{border:none;background:none;padding:0}
+h2{margin:0;font:italic bold 50px Arial;letter-spacing:-2px}
+article{padding:26px;border-radius:18px;background:#141322cc;border:1px solid #fff3}
+#games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:18px;margin:22px 0}
+#library{flex:1;min-width:min(360px,88vw)}
+article{width:100%;background:linear-gradient(145deg,#242238f5,#161120fa);box-shadow:0 20px 50px #08051442}
+#access{background:#141221c9;border:1px solid #fff2;border-radius:22px;padding:28px;max-width:88vw}
+form{width:min(355px,100%)}#access p{max-width:355px}#access h1{font-size:44px}
+output{display:block;margin-top:12px}
+article p{margin:0}
+details{max-width:490px;line-height:1.65;color:#fff}
+summary{cursor:pointer;font-weight:bold}
+code{overflow-wrap:anywhere;color:#ffbc9a}
+[hidden]{display:none}
+@media(max-width:780px){header{height:78px}h1{font-size:42px}body:before{background:#0b091487}footer{flex-wrap:wrap;gap:4px}.row{gap:8px}.logo{font-size:42px}button{padding:11px}}
+main{display:grid;grid-template-columns:minmax(285px, .8fr) minmax(0,1.25fr);gap:5vw}
+#library{min-width:0}#library h1{font-size:clamp(44px,5vw,69px)}
+#download{display:inline-block;padding:17px 24px;margin:0 0 22px;font-size:16px}
+#games{display:block;margin:14px 0}
+article{padding:14px;gap:12px;margin-bottom:18px}
+article h2{font-size:32px;letter-spacing:-1px}
+article .row{padding:0 5px}
+article p,.caption{font-size:14px}
+.gallery{position:relative}
+.gallery>img{width:100%;display:block;aspect-ratio:1.6;border-radius:11px;object-fit:cover}
+.shots{display:flex;gap:6px}
+.shots button{padding:0;min-width:0;border-radius:5px;overflow:hidden;opacity:.72}
+.shots img{width:100%;display:block}
+.shots [aria-pressed=true]{border-color:#ff9566;opacity:1}
+#access{position:fixed;inset:0;margin:auto;width:414px;height:fit-content;max-height:95vh;overflow:auto;background:#161524;box-shadow:0 0 0 100vmax #080714c9}
+#changeAuth{margin-top:12px;width:100%}#dismiss{float:right;padding:4px 10px}
+@media(max-width:780px){main{grid-template-columns:1fr;gap:32px}article .row{flex-wrap:wrap}#library h1{font-size:44px}}
+</style>
+<canvas aria-hidden="true"></canvas>
+<header><div class="logo"><img src="/riff.svg" width="48" height="48" style="vertical-align:middle;margin-right:12px" alt="">riff<span>.</span></div>
+<div class="row"><strong id="player"></strong><button id="switch" hidden>Sign in</button></div></header>
+<main>
+<section id="library">
+<small>macOS &nbsp; / &nbsp; Apple Silicon</small>
+<h1>Riff Launcher</h1>
+<p>Install Riff once. Browse the catalog, download your games and launch them from one library.</p>
+<a id="download" class="primary" href="/download">↓ &nbsp; Download Riff Launcher</a>
+<details><summary>How to install</summary>
+<ol><li>Open the DMG and drag Riff Launcher into Applications.</li>
+<li>Open Riff Launcher and choose <b>Games</b>. Select <b>Download</b> on your game.</li>
+<li>Find it in <b>Installed</b> and press <b>Play</b>.</li></ol>
+<p>Server &nbsp; <code></code></p></details>
+</section>
+<section id="catalog"><small>Available in the launcher</small><div id="games"></div></section>
+<section id="access" hidden><button id="dismiss" aria-label="Close">×</button>
+<small>Games for Mac</small>
+<h1 id="headline">Join riff.</h1>
+<p>Sign in for multiplayer, shared missions and scores.</p>
+<form>
+<label>Player handle<input name="handle" autocomplete="username" required pattern="[a-zA-Z0-9_]{3,20}" placeholder="3–20 letters, numbers or underscores"></label>
+<label>Password<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters"></label>
+<button class="primary">Create account</button>
+</form><button id="changeAuth">Create account</button><output role="alert"></output>
+</section>
+</main><footer><div>riff &nbsp; / &nbsp; Mac edition</div><div>Games for Mac</div></footer>
+<dialog><button aria-label="Close scores">×</button><div id="scores"></div></dialog>
+<script src="/scoreboard.js"></script><script src="/cover.js"></script><script src="/library.js"></script>
+</html>

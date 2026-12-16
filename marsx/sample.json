@@ -1,0 +1,8 @@
+{
+  "title": "marsx",
+  "name": "Red Frontier",
+  "levels": [
+    { "name": "Ash Basin", "seed": 324, "minutes": 10, "wave": 80 },
+    { "name": "Valles Marineris", "seed": 1809, "minutes": 15, "wave": 70 }
+  ]
+}

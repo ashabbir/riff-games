@@ -1,0 +1,11 @@
+import {spawn} from "node:child_process";
+import {createRequire} from "node:module";
+import {setTimeout as delay} from "node:timers/promises";
+process.env.RIFF_SERVER="http://127.0.0.1:4178";
+process.env.RIFF_TEST="1";
+await import("./prepare.mjs");
+const server=spawn(process.execPath,["server.mjs"],{stdio:"inherit",env:{...process.env,DB:":memory:",PORT:"4178"}});
+await delay(500);
+if(server.exitCode!==null)throw Error("Demo server could not start");
+const game=spawn(createRequire(import.meta.url)("electron"),[".","--smoke","--duel-demo"],{stdio:"inherit"});
+game.on("exit",()=>server.kill());

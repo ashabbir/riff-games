@@ -1,0 +1,12 @@
+{
+  "name": "MarsX",
+  "genre": "RTS / Colony survival",
+  "levels": [
+    {"name":"Elysium Planitia","seed":152,"minutes":12,"wave":90,"type":"Survival","brief":"Defend your colony until extraction or destroy the northeastern core."},
+    {"name":"Hellas Basin","seed":827,"minutes":10,"wave":100,"scenario":"harvest","type":"Mining","brief":"Stockpile 900 ore and 240 gas in the basin before the transport leaves."},
+    {"name":"Valles Gate","seed":491,"minutes":8,"wave":55,"scenario":"hold","type":"Last stand","brief":"Keep HQ standing for eight minutes. Three free defenses protect the canyon crossings."},
+    {"name":"Tharsis Ridge","seed":780,"minutes":11,"wave":85,"scenario":"hunt","type":"Search and destroy","brief":"Clear both hive nests in the west and southeast before time runs out. You start with a rover escort."},
+    {"name":"Borealis Station","seed":229,"minutes":10,"wave":80,"scenario":"tech","type":"Engineering","brief":"Build a foundry, research Overcharge and field two living Star-Mechs on the ice shelf."},
+    {"name":"Olympus Breach","seed":974,"minutes":9,"wave":65,"scenario":"assault","type":"Assault","brief":"Break through the volcanic ridges and destroy the northwestern core. Your barracks and strike team are ready."}
+  ]
+}

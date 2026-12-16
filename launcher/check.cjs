@@ -1,0 +1,47 @@
+const {setTimeout:delay}=require('node:timers/promises')
+module.exports=async (win,game)=>{
+ const js=source=>(game()||win.webContents).executeJavaScript(source)
+ async function until(expression){
+  for(let step=0;step<130;step++){
+   try{if(await js(expression))return}
+   catch(err){if(!err.message.includes("disposed"))throw err}
+   await delay(100)
+  }
+  throw Error(expression+' '+await js('document.body.innerText.slice(-850)'))
+ }
+ const click=id=>js('document.getElementById("'+id+'").click()')
+ await until('!document.querySelector("#cover").hidden')
+ if(!await js('document.querySelector("#welcome").innerText.includes("Riff")'))throw Error('Launcher branding missing')
+ await click('aiNav')
+ await js(`document.getElementById('provider').value='Ollama';document.getElementById('provider').onchange()
+ document.getElementById('model').value='local-check';document.getElementById('strategy').value='test preference'`)
+ await click('saveProfile')
+ await until("document.querySelector('#profileStatus').innerText.includes('saved')")
+ await js("document.querySelectorAll('.slot select')[1].value='Ollama';document.querySelectorAll('.slot select')[1].onchange()")
+ await win.loadFile(require('node:path').join(__dirname,'../game/launcher/index.html'))
+ await until("document.querySelectorAll('.slot select')[1].value==='Ollama'")
+ await js("document.querySelectorAll('.slot select')[1].value='Scripted';document.querySelectorAll('.slot select')[1].onchange()")
+ await until('!document.querySelector("#cover").hidden')
+ await click('download')
+ await until('!document.querySelector("#arena").hidden')
+ await click('installed');await click('arena')
+ if(!await js("document.querySelector('#slots option[value=Ollama]').textContent.includes('local-check')&&!document.querySelector('#slots input')"))throw Error('Saved AI profile unavailable')
+ await click('start')
+ await until('document.querySelector("#observation").textContent.includes("Colony")')
+ await until('document.querySelector("#clock").textContent.includes("2s")')
+ if(await js('document.querySelector("#notice").textContent'))throw Error(await js('document.querySelector("#notice").textContent'))
+ await click('leave');await click('legacy')
+ await delay(500)
+ await until('!!document.querySelector("#scene")')
+ await until('window.engineReady')
+ await click('levels')
+ await until('document.querySelectorAll("[data-level]").length>=6')
+  await js('document.querySelectorAll("[data-level]")[4].click()')
+  await until('document.querySelector("#mission").textContent==="Borealis Station"')
+ await js("document.getElementById('mainMenu').click();true").catch(()=>{})
+ await delay(400)
+ if(game())throw Error('Campaign view did not close')
+ await until('document.querySelector("#legacy")?.hidden===false')
+ await require('./fight-check.cjs')(win,js,until,click)
+ console.log('MarsX download, arena, campaign, main menu and cache passed')
+}

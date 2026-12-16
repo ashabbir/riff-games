@@ -1,0 +1,166 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "train_unit"
+        },
+        "unit_type": {
+          "type": "string",
+          "enum": [
+            "worker",
+            "marine",
+            "rover"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "building_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99999
+        }
+      },
+      "required": [
+        "action",
+        "unit_type",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "build_structure"
+        },
+        "structure_type": {
+          "type": "string",
+          "enum": [
+            "solar",
+            "barracks"
+          ]
+        },
+        "near_region": {
+          "type": "string",
+          "enum": [
+            "home"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "structure_type",
+        "near_region"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "assign_workers"
+        },
+        "resource_type": {
+          "type": "string",
+          "enum": [
+            "minerals",
+            "gas"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        }
+      },
+      "required": [
+        "action",
+        "resource_type",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "research_upgrade"
+        },
+        "upgrade_id": {
+          "type": "string",
+          "enum": [
+            "overcharge"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "upgrade_id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "command_squad"
+        },
+        "squad_id": {
+          "type": "string",
+          "enum": [
+            "alpha"
+          ]
+        },
+        "order": {
+          "type": "string",
+          "enum": [
+            "attack_move",
+            "defend",
+            "scout",
+            "retreat"
+          ]
+        },
+        "target_coords": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "action",
+        "squad_id",
+        "order",
+        "target_coords"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait_and_observe"
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "action",
+        "seconds"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

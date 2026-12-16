@@ -1,0 +1,66 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node --test",
+    "desktop": "node start.mjs",
+    "mac": "bash make-icon.sh && node prepare.mjs && electron-builder --mac dir --arm64 && bash dmg.sh",
+    "dev": "node riff/cli.mjs dev packs/marsx",
+    "server": "node server.mjs",
+    "duel": "node demo.mjs",
+    "riff": "node riff/cli.mjs",
+    "check:live": "node riff/live-check.mjs",
+    "check:desktop": "node prepare.mjs && electron . --riff-check"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "three": "0.180.0"
+  },
+  "name": "riff-marsx",
+  "version": "0.5.0",
+  "description": "Riff Launcher for macOS",
+  "author": "riff",
+  "main": "desktop.cjs",
+  "build": {
+    "appId": "games.riff.launcher",
+    "productName": "Riff Launcher",
+    "files": [
+      "desktop.cjs",
+      "game/launcher/**/*",
+      "game/three*.js",
+      "game/rounded.js",
+      "game/LICENSE",
+      "preload.cjs",
+      "codex.cjs",
+      "voices.cjs",
+      "providers.cjs",
+      "launcher/*.cjs",
+      "!node_modules/isolated-vm/**/*",
+      "!game/launcher/cover.*",
+      "!launcher/check.cjs"
+    ],
+    "mac": {
+      "category": "public.app-category.strategy-games",
+      "identity": null,
+      "target": [
+        "dir"
+      ],
+      "icon": "dist/icon.icns"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "fflate": "^0.8.4",
+    "isolated-vm": "^7.0.3",
+    "ws": "^8.23.2"
+  },
+  "bin": {
+    "riff": "riff/cli.mjs"
+  }
+}

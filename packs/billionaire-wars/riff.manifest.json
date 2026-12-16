@@ -1,0 +1,7 @@
+{
+ "id":"core.billionaire-wars","version":"1.1.0","name":"Billionaire Wars","author":"Riff",
+ "clock":"realtime_async","tickRate":60,"players":2,"renderer":"2d_canvas",
+ "tags":["Fighting","2D","Shaders"],
+ "maps":["The Launchpad","The Server Cage","The Mega-Warehouse","The Fab"],
+ "fighters":["Chainsaw Tush","Liz Zuk","Laughing Man","Jen Ray-Trace"]
+}
